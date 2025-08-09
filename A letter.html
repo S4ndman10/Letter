@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter for You ❤️</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        text-align: center;
+        background: url('background.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        margin-top: 15%;
+        border-radius: 20px;
+        display: inline-block;
+        animation: fadeIn 1.5s ease-in-out;
+        position: relative;
+        z-index: 10; /* Keep above hearts */
+    }
+
+    button {
+        font-size: 20px;
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .yes-btn {
+        background-color: #ff69b4;
+        color: white;
+    }
+
+    .no-btn {
+        background-color: #ff4d4d;
+        color: white;
+        position: relative;
+    }
+
+    .heck-yes-btn {
+        background-color: #ff4d94;
+        color: white;
+    }
+
+    img {
+        max-width: 300px;
+        max-height: 350px;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        margin-top: 20px;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    .letter {
+        display: none;
+        margin-top: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        color: black;
+        padding: 20px;
+        border-radius: 15px;
+        animation: fadeIn 1s ease-in-out;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        z-index: 20; /* ABOVE hearts */
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: pink;
+        font-size: 24px;
+        animation: float 3s infinite ease-in-out;
+        z-index: 1; /* Behind everything */
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="container" id="first-page">
+    <h1>Do you want to view the letter sent by your BF? ❤️</h1>
+    <button class="yes-btn" onclick="playClick(); showBeautiful()">Yes</button>
+    <button class="no-btn" onclick="playClick(); handleNo()">No</button>
+</div>
+
+<!-- Page 2 -->
+<div class="container" id="second-page" style="display:none;">
+    <h1>Isn't she beautiful? ❤️</h1>
+    <img src="gf.jpg" alt="Her beautiful photo">
+    <br>
+    <button class="yes-btn" onclick="playClick(); showLetter()">Yes</button>
+    <button class="heck-yes-btn" onclick="playClick(); showLetter()">HECK yes</button>
+</div>
+
+<!-- Page 3 -->
+<div class="container" id="letter-page" style="display:none;">
+    <h1>Here is Your Letter ❤️</h1>
+    <div class="letter" id="letter">
+        <p>Hey BB ❤️</p>
+        <p>Just wanted to say I love you so much. Seriously, I appreciate you more than words can say. Thank you for sticking with me and doing this long distance. I know it's not always easy, but it means the world to me.</p>
+        <p>You’ve been amazing through it all, and I’m honestly so lucky to have you. Can’t wait to finally see you again counting down the days. It’s gonna be the best.</p>
+        <p>Love you always 💕</p>
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="clickSound" src="click.mp3" preload="auto"></audio>
+
+<script>
+    let noClickCount = 0;
+    const noBtn = document.querySelector('.no-btn');
+    const clickSound = document.getElementById('clickSound');
+
+    function playClick() {
+        clickSound.currentTime = 0;
+        clickSound.play();
+    }
+
+    function showBeautiful() {
+        document.getElementById('first-page').style.display = 'none';
+        document.getElementById('second-page').style.display = 'inline-block';
+    }
+
+    function showLetter() {
+        document.getElementById('second-page').style.display = 'none';
+        document.getElementById('letter-page').style.display = 'inline-block';
+        document.getElementById('letter').style.display = 'block';
+    }
+
+    function handleNo() {
+        noClickCount++;
+        if (noClickCount === 1) {
+            noBtn.textContent = "You sure? 🥺";
+        } else if (noClickCount === 2) {
+            noBtn.textContent = "Really sure? 😢";
+        } else if (noClickCount === 3) {
+            noBtn.textContent = "Last chance! 😭";
+        } else if (noClickCount > 3) {
+            noBtn.onmouseover = () => {
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                noBtn.style.position = "absolute";
+                noBtn.style.left = `${x}px`;
+                noBtn.style.top = `${y}px`;
+            };
+        }
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
